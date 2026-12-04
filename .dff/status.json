@@ -1,15 +1,24 @@
 {
   "project": "KnitPattern-Studio",
   "stage": "Veröffentlicht",
-  "updated": "2026-11-27T09:08:00.000Z",
-  "now": "Version 1.0.0 ist fertig; gerade keine aktive Arbeit.",
+  "updated": "2026-12-04T08:56:04.641Z",
+  "now": "Systeme getrennt (core/Regeln/Größen/Ausgabe, Datei-Adapter), Tests und Abhängigkeits-Test; PR wartet auf Prüfung.",
   "version": "1.0.0",
-  "next": [],
+  "next": [
+    "PR „Systeme trennen“ prüfen und mergen",
+    "Pakete fest pinnen und Lock-Datei anlegen",
+    "SECURITY.md und Changelog ergänzen"
+  ],
   "blockers": [],
   "tagline": "Strickanleitungen automatisch erstellen – Maschen, Reihen, Muster.",
   "color": "#b0707a",
   "icon": "lucide:scissors",
   "log": [
+    {
+      "date": "2026-12-04",
+      "summary": "Systeme getrennt: core (rules/sizes/export), Datei-Adapter, Electron-Grundschutz, 10 Tests inkl. Abhängigkeits-Test, ARCHITECTURE.md.",
+      "by": "Claude Code"
+    },
     {
       "date": "2026-11-27",
       "summary": "Statusdatei für DFF Studios angelegt (Stand, nächste Schritte, Aussehen).",
