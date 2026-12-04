@@ -1,7 +1,7 @@
 const { app, BrowserWindow, ipcMain, dialog } = require('electron');
 const path = require('path');
-const fs = require('fs');
-const generator = require('./generator');
+const generator = require('./core');
+const fileExport = require('./adapters/file-export');
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -10,9 +10,14 @@ function createWindow() {
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: true
     }
   });
+
+  // Navigation und neue Fenster sperren: die App zeigt nur ihre eigene Seite.
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
   win.loadFile('index.html');
 }
@@ -33,15 +38,7 @@ ipcMain.handle('generate', (_event, maschenanzahl, reihenanzahl, mustertyp, cust
   return generator.generateAnleitung(maschenanzahl, reihenanzahl, mustertyp, customPatternText);
 });
 
-ipcMain.handle('saveTxt', async (event, content) => {
+ipcMain.handle('saveTxt', (event, content) => {
   const win = BrowserWindow.fromWebContents(event.sender);
-  const { filePath } = await dialog.showSaveDialog(win, {
-    defaultPath: 'KnittingPattern.txt',
-    filters: [{ name: 'Text files', extensions: ['txt'] }]
-  });
-  if (filePath) {
-    fs.writeFileSync(filePath, content, 'utf8');
-    return { saved: true, path: filePath };
-  }
-  return { saved: false };
+  return fileExport.saveTxt({ dialog, win, content });
 });

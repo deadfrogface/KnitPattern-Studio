@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Tests (ohne Pakete)
+        run: npm test
+
       - name: Install dependencies
         run: npm install
 
